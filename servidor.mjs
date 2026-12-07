@@ -40,7 +40,7 @@ app.post('/api/pagar', async (req, res) => {
   const { linies } = req.body ?? {}
 
   // ✏️ FORAT 03 · Comprova que «linies» és una llista (array) i que no és buida
-  if (forat(3)) {
+  if (!Array.isArray(linies) || linies.length === 0) {
     return res.status(400).json({ error: 'El carro és buit' })
   }
 
