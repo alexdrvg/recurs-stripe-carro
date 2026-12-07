@@ -47,7 +47,7 @@ app.post('/api/pagar', async (req, res) => {
   const line_items = []
   for (const linia of linies) {
     // ✏️ FORAT 04 · Busca al CATALEG el producte que té l'id d'aquesta línia
-    const producte = forat(4)
+    const producte = CATALEG.find((p) => p.id === linia.id)
     if (!producte) {
       return res.status(400).json({ error: `Producte desconegut: ${linia.id}` })
     }
