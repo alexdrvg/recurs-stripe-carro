@@ -17,7 +17,7 @@ export function useCarro() {
   // Cada vegada que canvia el carro, el tornem a desar
   useEffect(() => {
     // ✏️ FORAT 14 · Desa el carro al localStorage, convertit a text JSON
-    forat(14)
+    localStorage.setItem(CLAU_CARRO, JSON.stringify(linies))
   }, [linies])
 
   function afegir(id: string) {
