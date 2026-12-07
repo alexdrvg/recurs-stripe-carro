@@ -30,7 +30,7 @@ export function useCarro() {
         )
       }
       // ✏️ FORAT 16 · Llista NOVA amb totes les línies d'abans i una de nova per a aquest producte amb 1 unitat
-      return forat(16)
+      return [...actuals, { id, quantitat: 1 }]
     })
   }
 
