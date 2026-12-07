@@ -83,7 +83,7 @@ app.post('/api/pagar', async (req, res) => {
 // 3. Preguntar a Stripe com ha acabat una sessió i què s'hi ha cobrat
 app.get('/api/sessio/:id', async (req, res) => {
   // ✏️ FORAT 09 · Demana a Stripe la sessió de pagament que té aquest id
-  const sessio = forat(9)
+  const sessio = await stripe.checkout.sessions.retrieve(req.params.id)
   // ✏️ FORAT 10 · Demana a Stripe els articles (line items) que s'han cobrat en aquesta sessió
   const articles = forat(10)
 
