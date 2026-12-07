@@ -12,7 +12,7 @@ export const CLAU_CARRO = 'botiga-dam2-carro'
  */
 export function useCarro() {
   // ✏️ FORAT 13 · Estat inicial: el carro desat al localStorage (convertit de JSON) o, si no n'hi ha, una llista buida
-  const [linies, setLinies] = useState<LiniaCarro[]>(() => forat(13))
+  const [linies, setLinies] = useState<LiniaCarro[]>(() => JSON.parse(localStorage.getItem(CLAU_CARRO) ?? '[]'))
 
   // Cada vegada que canvia el carro, el tornem a desar
   useEffect(() => {
