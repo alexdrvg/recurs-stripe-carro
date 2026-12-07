@@ -85,7 +85,7 @@ app.get('/api/sessio/:id', async (req, res) => {
   // ✏️ FORAT 09 · Demana a Stripe la sessió de pagament que té aquest id
   const sessio = await stripe.checkout.sessions.retrieve(req.params.id)
   // ✏️ FORAT 10 · Demana a Stripe els articles (line items) que s'han cobrat en aquesta sessió
-  const articles = forat(10)
+  const articles = await stripe.checkout.sessions.listLineItems(req.params.id)
 
   res.json({
     // ✏️ FORAT 11 · Només és «pagat» si Stripe diu que l'estat del pagament és 'paid'
