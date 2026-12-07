@@ -39,7 +39,7 @@ export function useCarro() {
       actuals
         .map((l) => (l.id === id ? { ...l, quantitat: l.quantitat - 1 } : l))
         // ✏️ FORAT 17 · Queda't només amb les línies que encara tenen alguna unitat
-        .filter(forat(17)),
+        .filter((l) => l.quantitat > 0),
     )
   }
 
