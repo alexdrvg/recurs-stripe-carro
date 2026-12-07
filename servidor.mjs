@@ -89,7 +89,7 @@ app.get('/api/sessio/:id', async (req, res) => {
 
   res.json({
     // ✏️ FORAT 11 · Només és «pagat» si Stripe diu que l'estat del pagament és 'paid'
-    pagat: forat(11),
+    pagat: sessio.payment_status === 'paid',
     import: sessio.amount_total,
     correu: sessio.customer_details?.email ?? null,
     // ✏️ FORAT 12 · Converteix cada article de Stripe en un objecte { nom, quantitat, import }
