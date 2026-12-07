@@ -60,7 +60,7 @@ app.post('/api/pagar', async (req, res) => {
 
     line_items.push({
       // ✏️ FORAT 06 · Quantes unitats d'aquest producte vol el client
-      quantity: forat(6),
+      quantity: linia.quantitat,
       price_data: {
         currency: 'eur',
         // ✏️ FORAT 07 · Preu unitari en cèntims, tret del catàleg del servidor (mai del que enviï la web)
