@@ -25,7 +25,9 @@ export function useCarro() {
       const jaHiEs = actuals.some((l) => l.id === id)
       if (jaHiEs) {
         // ✏️ FORAT 15 · Llista NOVA on la línia d'aquest producte té una unitat més (sense passar de MAX_UNITATS)
-        return forat(15)
+        return actuals.map((l) =>
+          l.id === id ? { ...l, quantitat: Math.min(l.quantitat + 1, MAX_UNITATS) } : l,
+        )
       }
       // ✏️ FORAT 16 · Llista NOVA amb totes les línies d'abans i una de nova per a aquest producte amb 1 unitat
       return forat(16)
