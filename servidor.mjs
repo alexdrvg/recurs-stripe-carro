@@ -27,7 +27,7 @@ const MAX_UNITATS = 10
 const app = express()
 
 // ✏️ FORAT 01 · Fes que Express entengui el JSON que arriba al cos de les peticions (req.body)
-app.use(forat(1))
+app.use(express.json())
 
 // 1. El catàleg: la web el demana en arrencar
 app.get('/api/productes', (_req, res) => {
