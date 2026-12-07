@@ -52,7 +52,7 @@ export function useCarro() {
   const buidar = useCallback(() => setLinies([]), [])
 
   // ✏️ FORAT 19 · Nombre total d'unitats del carro (la suma de totes les quantitats)
-  const unitats = forat(19)
+  const unitats = linies.reduce((suma, l) => suma + l.quantitat, 0)
 
   return { linies, unitats, afegir, treure, eliminar, buidar }
 }
