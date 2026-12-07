@@ -74,7 +74,7 @@ app.post('/api/pagar', async (req, res) => {
     mode: 'payment',
     line_items,
     // ✏️ FORAT 08 · Adreça de tornada si es paga: la web amb l'id de la sessió, que Stripe hi escriurà
-    success_url: forat(8),
+    success_url:`${URL_WEB}/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${URL_WEB}/?cancelat=1`,
   })
   res.json({ url: sessio.url })
