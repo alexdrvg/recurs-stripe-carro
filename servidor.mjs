@@ -53,7 +53,7 @@ app.post('/api/pagar', async (req, res) => {
     }
 
     // ✏️ FORAT 05 · La quantitat ha de ser un nombre enter entre 1 i MAX_UNITATS
-    const quantitatValida = forat(5)
+    const quantitatValida = Number.isInteger(linia.quantitat) && linia.quantitat >= 1 && linia.quantitat <= MAX_UNITATS
     if (!quantitatValida) {
       return res.status(400).json({ error: `Quantitat no vàlida per a ${producte.nom}` })
     }
