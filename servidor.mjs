@@ -32,7 +32,7 @@ app.use(express.json())
 // 1. El catàleg: la web el demana en arrencar
 app.get('/api/productes', (_req, res) => {
   // ✏️ FORAT 02 · Respon amb tot el catàleg en format JSON
-  forat(2)
+  res.json(CATALEG)
 })
 
 // 2. Rebre el carro, comprovar-lo i crear la sessió de pagament de Stripe
