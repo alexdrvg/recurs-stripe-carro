@@ -45,7 +45,7 @@ export function useCarro() {
 
   function eliminar(id: string) {
     // ✏️ FORAT 18 · Treu del carro la línia d'aquest producte, tingui les unitats que tingui
-    setLinies((actuals) => forat(18))
+    setLinies((actuals) => actuals.filter((l) => l.id !== id))
   }
 
   // useCallback: sempre és la mateixa funció, i per això es pot posar a les dependències d'un useEffect
