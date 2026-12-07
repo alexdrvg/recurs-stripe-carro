@@ -64,7 +64,7 @@ app.post('/api/pagar', async (req, res) => {
       price_data: {
         currency: 'eur',
         // ✏️ FORAT 07 · Preu unitari en cèntims, tret del catàleg del servidor (mai del que enviï la web)
-        unit_amount: forat(7),
+        unit_amount: producte.preu,
         product_data: { name: producte.nom },
       },
     })
