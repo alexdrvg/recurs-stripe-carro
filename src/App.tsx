@@ -32,7 +32,9 @@ export default function App() {
       const resposta = await fetch('/api/pagar', {
         method: 'POST',
         // ✏️ FORAT 23 · Digues al servidor que li envies JSON i envia-li les línies del carro com a { linies: [...] }
-        ...forat(23)
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ linies: carro.linies }),
+        
       })
       const dades = await resposta.json()
       if (dades.url) {
