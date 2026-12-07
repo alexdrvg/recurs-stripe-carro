@@ -93,7 +93,11 @@ app.get('/api/sessio/:id', async (req, res) => {
     import: sessio.amount_total,
     correu: sessio.customer_details?.email ?? null,
     // ✏️ FORAT 12 · Converteix cada article de Stripe en un objecte { nom, quantitat, import }
-    linies: forat(12),
+    linies: articles.data.map((a) => ({
+      nom: a.description,
+      quantitat: a.quantity,
+      import: a.amount_total,
+    })),
   })
 })
 
